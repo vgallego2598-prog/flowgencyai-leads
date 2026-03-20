@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¡Ya estás dentro! — FlowgencyAI</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="container">
+      <div class="nav-inner">
+        <a href="/" class="logo">
+          <div class="logo-icon">F<span style="color:var(--steel-blue);font-size:10px">i</span></div>
+          <span class="logo-text">Flowgency<span>AI</span></span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CONFIRMACIÓN -->
+  <section class="success-hero">
+    <div class="container">
+      <div class="success-icon">✓</div>
+      <span class="label-chip" style="margin-bottom:20px;display:inline-block;">Acceso confirmado</span>
+      <h1>¡Ya estás dentro, <span class="teal" id="userName">director</span>!</h1>
+      <p>En menos de 48 horas recibirás acceso anticipado al sistema operativo de IA que está transformando agencias como la tuya. Mientras tanto, cuéntaselo a otros directores que también producen al límite.</p>
+    </div>
+  </section>
+
+  <!-- KIT DE DIFUSIÓN -->
+  <section class="kit-section">
+    <div class="container">
+      <p class="kit-title">Kit de difusión</p>
+      <p class="kit-subtitle">Copia estos textos y compártelos en tus redes. Ya incluyen tu enlace de referido.</p>
+
+      <!-- Tabs de canales -->
+      <div class="kit-tabs">
+        <button class="kit-tab active" data-tab="linkedin">LinkedIn</button>
+        <button class="kit-tab" data-tab="twitter">Twitter / X</button>
+        <button class="kit-tab" data-tab="whatsapp">WhatsApp</button>
+        <button class="kit-tab" data-tab="email">Email</button>
+      </div>
+
+      <!-- Link de seguimiento -->
+      <div class="kit-link-box" style="max-width:640px;margin:0 auto 24px;">
+        <div>
+          <div style="font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--flow-teal);margin-bottom:4px;">Tu enlace personal</div>
+          <div class="kit-link-url" id="personalLink">https://flowgencyai.com/?utm_source=referral</div>
+        </div>
+        <button class="btn-copy" id="copyLinkBtn" onclick="copyLink()">Copiar link</button>
+      </div>
+
+      <!-- Contenido de los tabs -->
+      <div class="kit-content">
+
+        <!-- LinkedIn -->
+        <div class="kit-panel active" id="tab-linkedin">
+          <div class="kit-card">
+            <div class="kit-card-header">
+              <span class="kit-card-label">Post corto</span>
+              <button class="btn-copy" onclick="copyText('linkedin-short', this)">Copiar</button>
+            </div>
+            <div class="kit-text" id="linkedin-short">Mi agencia llevaba meses produciendo al límite.
+
+Más proyectos, mismo equipo. Más reuniones, menos tiempo para pensar.
+
+Acabo de registrarme en FlowgencyAI: el primer sistema operativo de IA diseñado específicamente para agencias de 3–12 personas.
+
+6 semanas de implementación. Sin necesidad de un equipo técnico.
+
+Si tu agencia también está al límite 👇
+🔗 [TU_ENLACE]
+
+#IA #Agencias #FlowgencyAI #ProductividadIA</div>
+          </div>
+
+          <div class="kit-card">
+            <div class="kit-card-header">
+              <span class="kit-card-label">Post largo</span>
+              <button class="btn-copy" onclick="copyText('linkedin-long', this)">Copiar</button>
+            </div>
+            <div class="kit-text" id="linkedin-long">¿Tu agencia produce al máximo pero los márgenes no mejoran?
+
+He estado ahí. Y probablemente tú también.
+
+El problema no es trabajar más duro. Es que seguimos usando procesos de hace 10 años para un mercado que cambia cada 6 meses.
+
+Por eso me llama la atención FlowgencyAI.
+
+No es otra herramienta de IA genérica. Es un sistema operativo completo para agencias: flujos, plantillas y procesos diseñados para equipos de 3 a 12 personas.
+
+Lo que más me interesa:
+→ Implementación real en 6 semanas (no un curso teórico)
+→ Automatiza lo repetitivo: briefs, reportes, propuestas, seguimientos
+→ Tu equipo lo adopta desde el primer día
+
+Me he apuntado a la lista de acceso anticipado.
+
+Si diriges una agencia y quieres ver cómo funciona 👇
+🔗 [TU_ENLACE]
+
+#Agencias #SistemaOperativoIA #FlowgencyAI #EscalaConIA</div>
+          </div>
+        </div>
+
+        <!-- Twitter -->
+        <div class="kit-panel" id="tab-twitter">
+          <div class="kit-card">
+            <div class="kit-card-header">
+              <span class="kit-card-label">Tweet</span>
+              <button class="btn-copy" onclick="copyText('twitter-tweet', this)">Copiar</button>
+            </div>
+            <div class="kit-text" id="twitter-tweet">Si tienes una agencia de 3–12 personas y estás al límite de producción:
+
+FlowgencyAI acaba de abrir acceso anticipado.
+
+Sistema operativo de IA específico para agencias. Implementación en 6 semanas.
+
+🔗 [TU_ENLACE]</div>
+          </div>
+
+          <div class="kit-card">
+            <div class="kit-card-header">
+              <span class="kit-card-label">Hilo (Thread)</span>
+              <button class="btn-copy" onclick="copyText('twitter-thread', this)">Copiar</button>
+            </div>
+            <div class="kit-text" id="twitter-thread">1/ El problema de las agencias no es falta de talento.
+
+Es que nadie ha creado un sistema de IA pensado para equipos pequeños.
+
+Hasta ahora. 🧵
+
+2/ FlowgencyAI es el primer sistema operativo de IA para agencias de 3–12 personas.
+
+No es un curso. No es una herramienta más.
+
+Es el sistema que adopta todo tu equipo en 6 semanas.
+
+3/ ¿Qué incluye?
+
+→ Flujos de trabajo automatizados con IA
+→ Plantillas probadas para briefs, propuestas y reportes
+→ Procesos adaptados a cómo trabajan las agencias reales
+
+4/ Me he apuntado a la lista de acceso anticipado.
+
+Si diriges una agencia y quieres escalar sin reventar:
+
+🔗 [TU_ENLACE]</div>
+          </div>
+        </div>
+
+        <!-- WhatsApp -->
+        <div class="kit-panel" id="tab-whatsapp">
+          <div class="kit-card">
+            <div class="kit-card-header">
+              <span class="kit-card-label">Mensaje directo</span>
+              <button class="btn-copy" onclick="copyText('whatsapp-dm', this)">Copiar</button>
+            </div>
+            <div class="kit-text" id="whatsapp-dm">Oye, ¿tu agencia también está al límite de producción?
+
+Me acabo de registrar en FlowgencyAI. Es un sistema operativo de IA específico para agencias pequeñas (3–12 personas).
+
+Lo que me convenció: implementación en 6 semanas, no es teórico, es un sistema que usa todo el equipo desde el primer día.
+
+Hay acceso anticipado ahora mismo:
+[TU_ENLACE]
+
+Creo que puede ser interesante para ti.</div>
+          </div>
+
+          <div class="kit-card">
+            <div class="kit-card-header">
+              <span class="kit-card-label">Grupo de directores</span>
+              <button class="btn-copy" onclick="copyText('whatsapp-group', this)">Copiar</button>
+            </div>
+            <div class="kit-text" id="whatsapp-group">Para los que tengáis agencia:
+
+FlowgencyAI acaba de abrir acceso anticipado. Sistema operativo de IA diseñado para agencias de 3–12 personas. 6 semanas de implementación.
+
+Me he apuntado, tiene buena pinta.
+
+[TU_ENLACE]</div>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="kit-panel" id="tab-email">
+          <div class="kit-card">
+            <div class="kit-card-header">
+              <span class="kit-card-label">Email a un colega</span>
+              <button class="btn-copy" onclick="copyText('email-colega', this)">Copiar</button>
+            </div>
+            <div class="kit-text" id="email-colega">Asunto: ¿Has visto FlowgencyAI?
+
+Hola [nombre],
+
+Sé que llevas un tiempo con la agencia a tope y buscando formas de escalar sin contratar más.
+
+Acabo de registrarme en FlowgencyAI, un sistema operativo de IA diseñado específicamente para agencias de 3–12 personas. Prometen implementación real en 6 semanas (flujos, plantillas, procesos).
+
+Está en acceso anticipado ahora mismo:
+[TU_ENLACE]
+
+Creo que puede ser lo que estás buscando.
+
+Saludos,
+[Tu nombre]</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <p>© 2024 FlowgencyAI. <a href="/">Volver al inicio</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // Mostrar nombre del usuario
+    const params = new URLSearchParams(window.location.search);
+    const name = params.get('name');
+    if (name) {
+      document.getElementById('userName').textContent = decodeURIComponent(name);
+    }
+
+    // Generar link personal con UTM de referral
+    const baseUrl = window.location.origin;
+    const personalLinkEl = document.getElementById('personalLink');
+    personalLinkEl.textContent = `${baseUrl}/?utm_source=referral&utm_medium=direct`;
+
+    // Reemplazar [TU_ENLACE] en todos los textos del kit
+    function updateLinks() {
+      const link = personalLinkEl.textContent;
+      document.querySelectorAll('.kit-text').forEach(el => {
+        el.textContent = el.textContent.replace(/\[TU_ENLACE\]/g, link);
+      });
+    }
+    updateLinks();
+
+    // Copiar texto
+    function copyText(id, btn) {
+      const text = document.getElementById(id).textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.textContent;
+        btn.textContent = '¡Copiado!';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = original;
+          btn.classList.remove('copied');
+        }, 2000);
+      });
+    }
+
+    // Copiar link
+    function copyLink() {
+      const link = personalLinkEl.textContent;
+      navigator.clipboard.writeText(link).then(() => {
+        const btn = document.getElementById('copyLinkBtn');
+        btn.textContent = '¡Copiado!';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = 'Copiar link';
+          btn.classList.remove('copied');
+        }, 2000);
+      });
+    }
+
+    // Tabs
+    document.querySelectorAll('.kit-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.kit-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.kit-panel').forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

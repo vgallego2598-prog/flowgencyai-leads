@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlowgencyAI — Sistema operativo de IA para agencias</title>
+  <meta name="description" content="El sistema operativo de IA diseñado para agencias de 3–12 personas que quieren escalar sin reventar al equipo ni los márgenes. Acceso anticipado.">
+  <meta property="og:title" content="FlowgencyAI — Escala tu agencia con IA">
+  <meta property="og:description" content="Implementa en 6 semanas el sistema que tu agencia necesita para producir más sin contratar más.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="container">
+      <div class="nav-inner">
+        <a href="/" class="logo">
+          <div class="logo-icon">F<span style="color:var(--steel-blue);font-size:10px">i</span></div>
+          <span class="logo-text">Flowgency<span>AI</span></span>
+        </a>
+        <a href="#registro" class="nav-cta">Quiero acceso anticipado</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-eyebrow">
+        <span class="label-chip">Sistema operativo de IA · Acceso anticipado</span>
+      </div>
+      <h1>Tu agencia produce al límite.<br><span>FlowgencyAI</span> te da el sistema<br>para escalar sin reventar.</h1>
+      <p>Flujos, plantillas y procesos de IA diseñados específicamente para agencias de 3–12 personas. Implementación en 6 semanas. Sin necesidad de un equipo técnico.</p>
+      <a href="#registro" class="btn-primary" style="display:inline-block;width:auto;padding:14px 36px;text-decoration:none;">
+        Quiero acceso anticipado →
+      </a>
+    </div>
+  </section>
+
+  <!-- CARACTERÍSTICAS -->
+  <section class="social-proof">
+    <div class="container">
+      <p class="section-title">¿Qué incluye el sistema?</p>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>Flujos de trabajo con IA</h3>
+          <p>Automatiza las tareas repetitivas que consumen horas: briefs, reportes, propuestas, seguimientos.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📐</div>
+          <h3>Plantillas listas para usar</h3>
+          <p>Biblioteca de prompts y plantillas probadas para los procesos más comunes de tu agencia.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🎯</div>
+          <h3>Implementación en 6 semanas</h3>
+          <p>No un curso teórico. Un sistema que tu equipo adopta y usa desde la primera semana.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📈</div>
+          <h3>Escala sin contratar</h3>
+          <p>Haz más con el mismo equipo. Recupera tiempo para lo que realmente mueve tu agencia.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMULARIO -->
+  <section class="form-section" id="registro">
+    <div class="container">
+      <div class="form-card">
+        <div style="text-align:center;margin-bottom:24px;">
+          <span class="label-chip">Plazas limitadas</span>
+        </div>
+        <h2>Consigue acceso anticipado</h2>
+        <p>Sé de los primeros directores de agencia en implementar FlowgencyAI. Sin compromiso, sin tarjeta de crédito.</p>
+
+        <div class="form-error-msg" id="formErrorMsg"></div>
+
+        <form id="leadForm" novalidate>
+          <div class="form-group">
+            <label for="fullName">Nombre completo</label>
+            <input
+              type="text"
+              id="fullName"
+              name="fullName"
+              placeholder="Tu nombre y apellido"
+              autocomplete="name"
+              required
+            >
+            <div class="field-error" id="nameError">Por favor, introduce tu nombre completo.</div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email profesional</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="tuemail@agencia.com"
+              autocomplete="email"
+              required
+            >
+            <div class="field-error" id="emailError">Por favor, introduce un email válido.</div>
+          </div>
+
+          <button type="submit" class="btn-primary" id="submitBtn">
+            Quiero acceso anticipado →
+          </button>
+          <p class="form-note">Sin spam. Solo actualizaciones relevantes sobre FlowgencyAI.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <p>© 2024 FlowgencyAI. Diseñado para agencias que producen al límite.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

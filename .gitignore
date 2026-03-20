@@ -1,0 +1,8 @@
+node_modules/
+.env
+.DS_Store
+*.log
+
+# En producción, los leads deben estar en una base de datos real.
+# Para desarrollo local, se ignoran para no exponer datos:
+# leads/leads.json

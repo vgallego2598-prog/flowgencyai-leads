@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — FlowgencyAI Leads</title>
+  <link rel="stylesheet" href="../public/styles.css">
+  <style>
+    /* Admin override — fondo claro */
+    body { background: var(--off-white); color: var(--ink); }
+  </style>
+</head>
+<body class="admin-body">
+
+  <!-- HEADER -->
+  <header class="admin-header">
+    <div class="container">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+        <div>
+          <h1>FlowgencyAI — Dashboard de Leads</h1>
+          <p>Solo accesible desde localhost · Actualiza la página para ver nuevos leads</p>
+        </div>
+        <button class="btn-export" onclick="exportCSV()">Exportar CSV</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container" style="padding-top:28px;padding-bottom:48px;">
+
+    <!-- STATS -->
+    <div class="admin-stats" id="statsContainer">
+      <div class="stat-card">
+        <div class="stat-number" id="totalLeads">–</div>
+        <div class="stat-label">Total leads</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="todayLeads">–</div>
+        <div class="stat-label">Hoy</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="topSource">–</div>
+        <div class="stat-label">Canal principal</div>
+      </div>
+    </div>
+
+    <!-- KIT DE DIFUSIÓN — LINKS -->
+    <div class="kit-admin-section">
+      <h2>Kit de difusión — Links por canal</h2>
+      <p style="font-size:13px;color:#666;margin-bottom:20px;">Usa estos links en tus publicaciones para saber de dónde viene cada lead.</p>
+      <div class="kit-links-grid" id="kitLinks"></div>
+    </div>
+
+    <!-- TABLA DE LEADS -->
+    <div class="admin-table-wrap">
+      <div id="tableContent">
+        <div style="padding:40px;text-align:center;color:#999;">Cargando leads...</div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const BASE_URL = window.location.origin;
+
+    // Canales y sus UTM
+    const CHANNELS = [
+      { name: 'LinkedIn',   utm: 'utm_source=linkedin&utm_medium=post' },
+      { name: 'Twitter / X', utm: 'utm_source=twitter&utm_medium=post' },
+      { name: 'WhatsApp',   utm: 'utm_source=whatsapp&utm_medium=direct' },
+      { name: 'Email',      utm: 'utm_source=email&utm_medium=newsletter' },
+      { name: 'Referral',   utm: 'utm_source=referral&utm_medium=direct' },
+      { name: 'Instagram',  utm: 'utm_source=instagram&utm_medium=bio' },
+    ];
+
+    // Renderizar kit de links
+    function renderKitLinks() {
+      const container = document.getElementById('kitLinks');
+      container.innerHTML = CHANNELS.map(ch => {
+        const url = `${BASE_URL}/?${ch.utm}`;
+        return `
+          <div class="kit-link-item">
+            <div class="channel">${ch.name}</div>
+            <div class="url">${url}</div>
+            <button class="btn-copy-sm" onclick="copyToClipboard('${url}', this)">Copiar</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Copiar al portapapeles
+    function copyToClipboard(text, btn) {
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.textContent;
+        btn.textContent = '¡Copiado!';
+        setTimeout(() => { btn.textContent = original; }, 2000);
+      });
+    }
+
+    // Formatear fecha
+    function formatDate(iso) {
+      const d = new Date(iso);
+      return d.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' })
+             + ' ' + d.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    // Cargar y renderizar leads
+    async function loadLeads() {
+      try {
+        const res = await fetch('/api/leads');
+        if (!res.ok) throw new Error('No autorizado');
+        const data = await res.json();
+        const leads = data.leads || [];
+
+        // Stats
+        document.getElementById('totalLeads').textContent = data.total;
+
+        const today = new Date().toDateString();
+        const todayCount = leads.filter(l => new Date(l.createdAt).toDateString() === today).length;
+        document.getElementById('todayLeads').textContent = todayCount;
+
+        // Canal principal
+        const sourceCounts = {};
+        leads.forEach(l => {
+          const s = l.source?.utm_source || 'direct';
+          sourceCounts[s] = (sourceCounts[s] || 0) + 1;
+        });
+        const topSrc = Object.entries(sourceCounts).sort((a, b) => b[1] - a[1])[0];
+        document.getElementById('topSource').textContent = topSrc ? topSrc[0] : '–';
+
+        // Tabla
+        if (leads.length === 0) {
+          document.getElementById('tableContent').innerHTML = `
+            <div style="padding:48px;text-align:center;color:#999;">
+              <div style="font-size:32px;margin-bottom:12px;">📋</div>
+              <p>Todavía no hay leads. ¡Comparte la landing page!</p>
+            </div>
+          `;
+          return;
+        }
+
+        const rows = leads.map(l => `
+          <tr>
+            <td>${l.fullName}</td>
+            <td>${l.email}</td>
+            <td><span class="source-badge">${l.source?.utm_source || 'direct'}</span></td>
+            <td>${l.source?.utm_medium || '–'}</td>
+            <td>${formatDate(l.createdAt)}</td>
+          </tr>
+        `).join('');
+
+        document.getElementById('tableContent').innerHTML = `
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Nombre completo</th>
+                <th>Email</th>
+                <th>Fuente</th>
+                <th>Medio</th>
+                <th>Fecha</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        `;
+
+      } catch (err) {
+        document.getElementById('tableContent').innerHTML = `
+          <div style="padding:40px;text-align:center;color:#e05252;">
+            Error al cargar leads: ${err.message}
+          </div>
+        `;
+      }
+    }
+
+    // Exportar a CSV
+    async function exportCSV() {
+      try {
+        const res = await fetch('/api/leads');
+        const data = await res.json();
+        const leads = data.leads || [];
+
+        const header = ['ID', 'Nombre', 'Email', 'Fuente', 'Medio', 'Campaña', 'Fecha'];
+        const rows = leads.map(l => [
+          l.id,
+          `"${l.fullName}"`,
+          l.email,
+          l.source?.utm_source || 'direct',
+          l.source?.utm_medium || 'none',
+          l.source?.utm_campaign || 'none',
+          l.createdAt,
+        ]);
+
+        const csv = [header, ...rows].map(r => r.join(',')).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `flowgencyai-leads-${new Date().toISOString().slice(0,10)}.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+      } catch (err) {
+        alert('Error al exportar: ' + err.message);
+      }
+    }
+
+    // Init
+    renderKitLinks();
+    loadLeads();
+  </script>
+</body>
+</html>
