@@ -1,6 +1,7 @@
 const express = require('express');
 const fs = require('fs');
 const path = require('path');
+const { sendWelcomeEmail, sendAdminNotification } = require('../services/email');
 
 const router = express.Router();
 const LEADS_FILE = path.join(__dirname, '../leads/leads.json');
@@ -54,7 +55,18 @@ router.post('/', (req, res) => {
 
   console.log(`[LEAD] ${newLead.fullName} — ${newLead.email} — origen: ${newLead.source.utm_source}`);
 
+  // Responder inmediatamente sin esperar los emails
   res.status(201).json({ message: 'Lead guardado correctamente.', id: newLead.id });
+
+  // Enviar emails en paralelo (no bloqueante)
+  Promise.all([
+    sendWelcomeEmail({ fullName: newLead.fullName, email: newLead.email }),
+    sendAdminNotification({ fullName: newLead.fullName, email: newLead.email, source: newLead.source }),
+  ]).then(() => {
+    console.log(`[EMAIL] Enviados correctamente a ${newLead.email}`);
+  }).catch((err) => {
+    console.error(`[EMAIL ERROR] ${err.message}`);
+  });
 });
 
 // GET /api/leads — Listar leads (solo desde localhost)
